@@ -105,6 +105,23 @@ a.btn[hidden] { display: none; }
   border-bottom: 1px solid var(--border);
 }
 
+.pane-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.pane-label-bar { justify-content: space-between; gap: 8px; }
+.btn-small {
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 .muted { font-weight: 400; text-transform: none; letter-spacing: 0; }
 
 #editor {
