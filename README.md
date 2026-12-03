@@ -32,7 +32,7 @@ including ones with backticks or Markdown symbols.
 
 - GitHub-flavoured Markdown: headings, tables, lists, links, images, blockquotes. Single line breaks are kept.
 - **Insert Password** (Ctrl+Shift+Y) marks the selected text as a password, or removes the marking.
-- **Convert Bullets to Table** turns a selected bullet list into a two-column Field / Value table. Each bullet is a field name, with its value on the following line(s) or after a colon (`- Model: OptiPlex`, `- **Model:** OptiPlex`). Values of fields named password, PIN, passcode and similar are marked as passwords automatically. With nothing selected, it converts the paragraph block around the cursor.
+- **Convert Bullets to Table** turns a selected bullet list into a two-column table. The heading row is left blank (Markdown tables need one), and blank heading rows aren't printed; type headings into it if you want them. Each bullet is a field name, with its value on the following line(s) or after a colon (`- Model: OptiPlex`, `- **Model:** OptiPlex`). Values are copied as they are; use **Insert Password** on any you want colour-coded. With nothing selected, it converts the paragraph block around the cursor.
 
   ```markdown
   - Hostname
@@ -44,10 +44,10 @@ including ones with backticks or Markdown symbols.
   becomes
 
   ```markdown
-  | Field | Value |
+  |   |   |
   |---|---|
   | Hostname | DESKTOP1 |
-  | Password | `pw:abc` |
+  | Password | abc |
   ```
 - `\newpage` on its own line starts a new page.
 - A4 (default) or US Letter, with "Page X of Y" in the footer and the document title (first `#` heading) at the top of pages 2 onwards.

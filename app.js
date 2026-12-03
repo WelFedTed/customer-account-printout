@@ -475,11 +475,10 @@
   //   - Field            followed by value line(s)
   //   - Field: value
   //   - **Field:** value
-  // Values of password-like fields are marked as `pw:` automatically.
+  // Values are copied as-is; marking passwords is left to the user.
   // ---------------------------------------------------------------------------
 
   var BULLET_RE = /^\s*[-*+]\s+(.*)$/;
-  var PASSWORD_FIELD_RE = /\b(pass(word|code|phrase)?s?|pwd|pin|secret|passkey)\b/i;
 
   function parseBulletPairs(lines) {
     var items = [];
@@ -517,11 +516,7 @@
     return escapeTablePipes(text);
   }
 
-  function valueCell(key, values) {
-    if (PASSWORD_FIELD_RE.test(key) && values.length === 1 &&
-        !/^`+ ?pw:/.test(values[0])) {
-      return passwordMarkdown(escapeTablePipes(values[0])).text;
-    }
+  function valueCell(values) {
     return values.map(tableCell).join('<br>');
   }
 
@@ -550,9 +545,10 @@
       return;
     }
 
-    var rows = ['| Field | Value |', '|---|---|'];
+    // Markdown tables need a header row; leave it blank (the printout hides blank header rows).
+    var rows = ['|   |   |', '|---|---|'];
     parsed.items.forEach(function (item) {
-      rows.push('| ' + tableCell(item.key) + ' | ' + valueCell(item.key, item.values) + ' |');
+      rows.push('| ' + tableCell(item.key) + ' | ' + valueCell(item.values) + ' |');
     });
 
     var out = '';

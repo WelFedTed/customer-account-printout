@@ -77,6 +77,8 @@ table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid #d1d5db; padding: 4pt 7pt; text-align: left; vertical-align: top; }
 th { background: #f3f4f6; font-weight: 600; }
 tr { break-inside: avoid; page-break-inside: avoid; }
+/* A header row with no text (e.g. "|   |   |") isn't shown. */
+thead:not(:has(th:not(:empty))) { display: none; }
 
 blockquote {
   margin-left: 0;
