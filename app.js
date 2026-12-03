@@ -75,8 +75,20 @@
   var md = new window.marked.Marked({ gfm: true, breaks: true });
   md.use({ extensions: [passwordExtension, pageBreakExtension] });
 
+  // Key to the colours, shown in the page footer when the document has any passwords.
+  // It sits at the very start of the body and is pulled into every page's footer by
+  // `position: running(pwlegend)` in preview.css.
+  var PW_LEGEND =
+    '<div class="pw-legend">Password key: ' +
+    '<span class="pw-legend-item"><span class="pw-legend-sample"><span class="pw-letter">Aa</span></span> letters</span>' +
+    '<span class="pw-legend-item"><span class="pw-legend-sample"><span class="pw-number">123</span></span> numbers</span>' +
+    '<span class="pw-legend-item"><span class="pw-legend-sample"><span class="pw-special">!@#</span></span> symbols</span>' +
+    '<span class="pw-legend-item"><span class="pw-legend-sample"><span class="pw-space">␣</span></span> space</span>' +
+    '</div>';
+
   function markdownToHtml(src) {
-    return window.DOMPurify.sanitize(md.parse(src));
+    var html = window.DOMPurify.sanitize(md.parse(src));
+    return /class="pw"/.test(html) ? PW_LEGEND + html : html;
   }
 
   // ---------------------------------------------------------------------------

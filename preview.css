@@ -4,16 +4,24 @@
   size: letter; /* overridden from the Paper selector */
   margin: 0.75in 0.75in 0.85in;
 
-  @bottom-left {
+  @top-right {
     content: string(doctitle);
     font: 8.5pt system-ui, "Segoe UI", Roboto, sans-serif;
     color: #6b7280;
+  }
+  @bottom-left {
+    content: element(pwlegend);
   }
   @bottom-right {
     content: "Page " counter(page) " of " counter(pages);
     font: 8.5pt system-ui, "Segoe UI", Roboto, sans-serif;
     color: #6b7280;
   }
+}
+
+/* Page 1 already shows the title as its heading. */
+@page :first {
+  @top-right { content: none; }
 }
 
 html {
@@ -81,6 +89,25 @@ pre code { padding: 0; background: none; }
 .pw-number  { color: #0b5cd5; }
 .pw-special { color: #c40800; }
 .pw-space   { color: #9ca3af; }
+
+/* Colour key, placed in the footer of every page */
+.pw-legend {
+  position: running(pwlegend);
+  font: 8pt system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #6b7280;
+  white-space: nowrap;
+  text-align: left;
+}
+.pw-legend-item { margin-left: 8pt; }
+.pw-legend-sample {
+  font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+  font-size: 8.5pt;
+  letter-spacing: 0.04em;
+  padding: 0 2pt;
+  border: 1px solid #d1d5db;
+  border-radius: 2px;
+  background: #fafafa;
+}
 
 /* `\newpage` */
 .page-break { break-after: page; page-break-after: always; height: 0; }
