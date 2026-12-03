@@ -27,13 +27,15 @@
   }
 }
 
-/* Bundled font, used to preview the option in the Mono picker */
-@font-face {
-  font-family: "Atkinson Hyperlegible Mono";
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2");
-}
+/* Bundled fonts, used to preview the options in the Mono picker */
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 400; font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled Cascadia Mono"; font-weight: 400; font-display: swap;
+  src: url("fonts/cascadia-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled DejaVu Sans Mono"; font-weight: 400; font-display: swap;
+  src: url("fonts/dejavu-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled JetBrains Mono"; font-weight: 400; font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
 
 * { box-sizing: border-box; }
 

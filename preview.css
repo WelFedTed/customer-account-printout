@@ -1,20 +1,23 @@
 /* Styles for the printed document (rendered inside the preview iframe by Paged.js). */
 
-/* Bundled font (SIL Open Font License, see fonts/OFL-atkinson-hyperlegible-mono.txt) */
-@font-face {
-  font-family: "Atkinson Hyperlegible Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible Mono";
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  src: url("fonts/atkinson-hyperlegible-mono-latin-700-normal.woff2") format("woff2");
-}
+/* Bundled fonts (licences in fonts/). Families are prefixed "Bundled" so they never
+   shadow a copy installed on the computer, which the "Auto" option still uses. */
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 400; font-display: block;
+  src: url("fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 700; font-display: block;
+  src: url("fonts/atkinson-hyperlegible-mono-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled Cascadia Mono"; font-weight: 400; font-display: block;
+  src: url("fonts/cascadia-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled Cascadia Mono"; font-weight: 700; font-display: block;
+  src: url("fonts/cascadia-mono-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled DejaVu Sans Mono"; font-weight: 400; font-display: block;
+  src: url("fonts/dejavu-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled DejaVu Sans Mono"; font-weight: 700; font-display: block;
+  src: url("fonts/dejavu-mono-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled JetBrains Mono"; font-weight: 400; font-display: block;
+  src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bundled JetBrains Mono"; font-weight: 700; font-display: block;
+  src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
 
 @page {
   size: A4; /* overridden from the Paper selector */

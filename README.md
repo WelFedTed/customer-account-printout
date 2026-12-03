@@ -52,8 +52,8 @@ including ones with backticks or Markdown symbols.
 - `\newpage` on its own line starts a new page. **Insert Page Break** adds one after the line the cursor is on.
 - A4 (default) or US Letter, with "Page X of Y" in the footer and the document title (first `#` heading) at the top of pages 2 onwards.
 - **Text** and **Mono** font pickers for body text and for passwords/code, remembered in this browser.
-  - **Atkinson Hyperlegible Mono** is bundled with the site, so it looks the same on every computer. It was designed so look-alike characters are easy to tell apart, which makes it a good pick for passwords.
-  - The other options are common system fonts. Any that aren't installed are marked, and choosing one explains where to get it (with a download link for free fonts) or offers to switch to a built-in alternative.
+  - **Built-in mono fonts** are bundled with the site, so they look the same on every computer: Atkinson Hyperlegible Mono (designed so look-alike characters are easy to tell apart, a good pick for passwords), Cascadia Mono, DejaVu Sans Mono and JetBrains Mono.
+  - The other options are system fonts that can't be redistributed (Consolas, Courier New, Lucida Console, Menlo, and the Text fonts). Any that aren't installed are marked, and choosing one explains where to get it or offers to switch to a built-in alternative.
 - When the document contains a password, every page footer carries a key to the colours: letters, numbers, symbols, and the grey `␣` that marks a space.
 - **Print / Save PDF** (or Ctrl+P) prints just the preview. Choose "Save as PDF" as the printer to get a PDF.
   Turn on "Background graphics" in the print dialog if the password boxes come out without their shading.
@@ -83,9 +83,12 @@ Vendored in [`vendor/`](vendor/):
 - [DOMPurify](https://github.com/cure53/DOMPurify) 3.5.1 (Apache-2.0 / MPL-2.0): HTML sanitiser
 - [Paged.js](https://pagedjs.org/) 0.4.3 (MIT): CSS paged-media polyfill for the page preview
 
-Font in [`fonts/`](fonts/):
+Fonts in [`fonts/`](fonts/), Latin subset, regular and bold, via Fontsource 5.3.0:
 
-- [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) (SIL Open Font License 1.1, Latin subset via Fontsource 5.3.0)
+- [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) (SIL Open Font License 1.1)
+- [Cascadia Mono](https://github.com/microsoft/cascadia-code) (SIL Open Font License 1.1)
+- [DejaVu Sans Mono](https://dejavu-fonts.github.io/) (Bitstream Vera licence, free to redistribute)
+- [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (SIL Open Font License 1.1)
 
 ## License
 

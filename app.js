@@ -161,25 +161,28 @@
     { id: 'times', label: 'Times New Roman', family: 'Times New Roman', stack: '"Times New Roman", Times, serif', where: WIN_MAC }
   ];
 
+  // Free fonts are bundled (group "Built in") so they look the same everywhere.
+  // Consolas, Courier New, Lucida Console and Menlo belong to Microsoft/Apple and
+  // can't be redistributed, so they still have to be installed.
+  var BUILT_IN = 'Built in';
+  var INSTALLED = 'Installed on this computer';
+
   var MONO_FONTS = [
     { id: 'auto', label: 'Auto', stack: '"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace' },
-    { id: 'atkinson', label: 'Atkinson Hyperlegible Mono (built in)', webfont: 'Atkinson Hyperlegible Mono',
+    { id: 'atkinson', group: BUILT_IN, label: 'Atkinson Hyperlegible Mono', webfont: 'Atkinson Hyperlegible Mono',
       stack: '"Atkinson Hyperlegible Mono", monospace' },
-    { id: 'cascadia', label: 'Cascadia Mono', family: 'Cascadia Mono', stack: '"Cascadia Mono", "Cascadia Code", Consolas, monospace',
-      where: 'It comes with Windows 11 and is a free download from Microsoft for other systems.',
-      url: 'https://github.com/microsoft/cascadia-code/releases' },
-    { id: 'consolas', label: 'Consolas', family: 'Consolas', stack: 'Consolas, monospace', where: OFFICE },
-    { id: 'courier', label: 'Courier New', family: 'Courier New', stack: '"Courier New", Courier, monospace', where: WIN_MAC },
-    { id: 'lucida', label: 'Lucida Console', family: 'Lucida Console', stack: '"Lucida Console", Monaco, monospace',
+    { id: 'cascadia', group: BUILT_IN, label: 'Cascadia Mono', webfont: 'Bundled Cascadia Mono',
+      stack: '"Bundled Cascadia Mono", monospace' },
+    { id: 'dejavu', group: BUILT_IN, label: 'DejaVu Sans Mono', webfont: 'Bundled DejaVu Sans Mono',
+      stack: '"Bundled DejaVu Sans Mono", monospace' },
+    { id: 'jetbrains', group: BUILT_IN, label: 'JetBrains Mono', webfont: 'Bundled JetBrains Mono',
+      stack: '"Bundled JetBrains Mono", monospace' },
+    { id: 'consolas', group: INSTALLED, label: 'Consolas', family: 'Consolas', stack: 'Consolas, monospace', where: OFFICE },
+    { id: 'courier', group: INSTALLED, label: 'Courier New', family: 'Courier New', stack: '"Courier New", Courier, monospace', where: WIN_MAC },
+    { id: 'lucida', group: INSTALLED, label: 'Lucida Console', family: 'Lucida Console', stack: '"Lucida Console", Monaco, monospace',
       where: 'It comes with Windows and isn’t available to install on other systems.' },
-    { id: 'menlo', label: 'Menlo', family: 'Menlo', stack: 'Menlo, Monaco, monospace',
-      where: 'It comes with macOS and isn’t available to install on other systems.' },
-    { id: 'dejavu', label: 'DejaVu Sans Mono', family: 'DejaVu Sans Mono', stack: '"DejaVu Sans Mono", monospace',
-      where: 'It’s preinstalled on most Linux systems and is a free download for Windows and macOS.',
-      url: 'https://dejavu-fonts.github.io/' },
-    { id: 'jetbrains', label: 'JetBrains Mono', family: 'JetBrains Mono', stack: '"JetBrains Mono", monospace',
-      where: 'It’s a free download from JetBrains.',
-      url: 'https://www.jetbrains.com/lp/mono/' }
+    { id: 'menlo', group: INSTALLED, label: 'Menlo', family: 'Menlo', stack: 'Menlo, Monaco, monospace',
+      where: 'It comes with macOS and isn’t available to install on other systems.' }
   ];
 
   // Detect an installed font by comparing text widths against generic fallbacks.
@@ -229,7 +232,7 @@
       fontDialogLink.removeAttribute('href');
       fontDialogLink.hidden = true;
     }
-    fontDialogAlt.textContent = 'Use ' + alt.label.replace(/ \(built in\)$/, '') + ' instead';
+    fontDialogAlt.textContent = 'Use ' + alt.label + ' instead';
     onFontDialogAlt = useAlt;
     fontDialog.returnValue = '';
     fontDialog.showModal();
@@ -244,11 +247,21 @@
   function fillFontSelect(select, fonts, storageKey, altId) {
     var stored = null;
     try { stored = window.localStorage.getItem(storageKey); } catch (e) { /* ignore */ }
+    var groups = {};
     fonts.forEach(function (f) {
       var opt = document.createElement('option');
       opt.value = f.id;
       opt.style.fontFamily = f.stack;
-      select.appendChild(opt);
+      var parent = select;
+      if (f.group) {
+        if (!groups[f.group]) {
+          groups[f.group] = document.createElement('optgroup');
+          groups[f.group].label = f.group;
+          select.appendChild(groups[f.group]);
+        }
+        parent = groups[f.group];
+      }
+      parent.appendChild(opt);
     });
     refreshFontLabels(select, fonts);
     if (stored && fonts.some(function (f) { return f.id === stored; })) select.value = stored;
