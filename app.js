@@ -169,7 +169,7 @@
   function fitZoom(frame) {
     var doc = frame.contentDocument;
     if (!doc || !doc.documentElement) return;
-    var pageW = PAGE_WIDTH_PX[pageSizeSel.value] || PAGE_WIDTH_PX.letter;
+    var pageW = PAGE_WIDTH_PX[pageSizeSel.value] || PAGE_WIDTH_PX.A4;
     var zoom = Math.min(1, (frame.clientWidth - 32) / pageW);
     doc.documentElement.style.setProperty('--preview-zoom', String(Math.max(0.2, zoom)));
   }

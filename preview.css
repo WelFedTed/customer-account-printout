@@ -1,7 +1,7 @@
 /* Styles for the printed document (rendered inside the preview iframe by Paged.js). */
 
 @page {
-  size: letter; /* overridden from the Paper selector */
+  size: A4; /* overridden from the Paper selector */
   margin: 0.75in 0.75in 0.85in;
 
   @top-right {
