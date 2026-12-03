@@ -12,6 +12,16 @@ var SCREEN_CSS = [
 
 window.PagedConfig = {
   auto: true,
+  // Paged.js doesn't wait for web fonts, so load a bundled font first;
+  // otherwise pages would be measured with the fallback font.
+  before: function () {
+    var family = document.documentElement.getAttribute('data-webfont');
+    if (!family || !document.fonts) return undefined;
+    return Promise.all([
+      document.fonts.load('400 16px "' + family + '"'),
+      document.fonts.load('700 16px "' + family + '"')
+    ]).catch(function () { /* fall back silently */ });
+  },
   after: function () {
     var style = document.createElement('style');
     style.media = 'screen';

@@ -135,33 +135,51 @@
   var PAGE_WIDTH_PX = { letter: 816, A4: 793.7 }; // 8.5in / 210mm at 96dpi
 
   // ---------------------------------------------------------------------------
-  // Fonts: installed system fonts only (no web-font downloads). `family` is the
-  // font we check for; `stack` is what's used, with fallbacks.
+  // Fonts. System fonts must be installed on the computer that prints; `family`
+  // is the font we check for, `stack` is what's used (with fallbacks), `where`
+  // and `url` tell people how to get it. `webfont` fonts are bundled in fonts/.
   // ---------------------------------------------------------------------------
+
+  var WIN_MAC = 'It comes with Windows and macOS. On Linux, install the Microsoft core fonts package (ttf-mscorefonts-installer).';
+  var OFFICE = 'It comes with Windows and Microsoft Office. On a Mac, installing Microsoft Office adds it.';
 
   var TEXT_FONTS = [
     { id: 'system', label: 'System default', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' },
-    { id: 'segoe', label: 'Segoe UI', family: 'Segoe UI', stack: '"Segoe UI", system-ui, sans-serif' },
-    { id: 'arial', label: 'Arial', family: 'Arial', stack: 'Arial, Helvetica, sans-serif' },
-    { id: 'helvetica', label: 'Helvetica Neue', family: 'Helvetica Neue', stack: '"Helvetica Neue", Helvetica, Arial, sans-serif' },
-    { id: 'calibri', label: 'Calibri', family: 'Calibri', stack: 'Calibri, Carlito, sans-serif' },
-    { id: 'aptos', label: 'Aptos', family: 'Aptos', stack: 'Aptos, Calibri, sans-serif' },
-    { id: 'verdana', label: 'Verdana', family: 'Verdana', stack: 'Verdana, Geneva, sans-serif' },
-    { id: 'tahoma', label: 'Tahoma', family: 'Tahoma', stack: 'Tahoma, Verdana, sans-serif' },
-    { id: 'georgia', label: 'Georgia', family: 'Georgia', stack: 'Georgia, serif' },
-    { id: 'cambria', label: 'Cambria', family: 'Cambria', stack: 'Cambria, Caladea, Georgia, serif' },
-    { id: 'times', label: 'Times New Roman', family: 'Times New Roman', stack: '"Times New Roman", Times, serif' }
+    { id: 'segoe', label: 'Segoe UI', family: 'Segoe UI', stack: '"Segoe UI", system-ui, sans-serif',
+      where: 'It comes with Windows and isn’t available to install on other systems.' },
+    { id: 'arial', label: 'Arial', family: 'Arial', stack: 'Arial, Helvetica, sans-serif', where: WIN_MAC },
+    { id: 'helvetica', label: 'Helvetica Neue', family: 'Helvetica Neue', stack: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+      where: 'It comes with macOS and iOS; on other systems it’s a paid font.' },
+    { id: 'calibri', label: 'Calibri', family: 'Calibri', stack: 'Calibri, Carlito, sans-serif', where: OFFICE },
+    { id: 'aptos', label: 'Aptos', family: 'Aptos', stack: 'Aptos, Calibri, sans-serif',
+      where: 'It’s Microsoft 365’s default font. Office downloads it automatically the first time you pick it in Word, after which it’s available here too.',
+      url: 'https://learn.microsoft.com/en-us/typography/font-list/aptos' },
+    { id: 'verdana', label: 'Verdana', family: 'Verdana', stack: 'Verdana, Geneva, sans-serif', where: WIN_MAC },
+    { id: 'tahoma', label: 'Tahoma', family: 'Tahoma', stack: 'Tahoma, Verdana, sans-serif', where: WIN_MAC },
+    { id: 'georgia', label: 'Georgia', family: 'Georgia', stack: 'Georgia, serif', where: WIN_MAC },
+    { id: 'cambria', label: 'Cambria', family: 'Cambria', stack: 'Cambria, Caladea, Georgia, serif', where: OFFICE },
+    { id: 'times', label: 'Times New Roman', family: 'Times New Roman', stack: '"Times New Roman", Times, serif', where: WIN_MAC }
   ];
 
   var MONO_FONTS = [
     { id: 'auto', label: 'Auto', stack: '"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace' },
-    { id: 'cascadia', label: 'Cascadia Mono', family: 'Cascadia Mono', stack: '"Cascadia Mono", "Cascadia Code", Consolas, monospace' },
-    { id: 'consolas', label: 'Consolas', family: 'Consolas', stack: 'Consolas, monospace' },
-    { id: 'courier', label: 'Courier New', family: 'Courier New', stack: '"Courier New", Courier, monospace' },
-    { id: 'lucida', label: 'Lucida Console', family: 'Lucida Console', stack: '"Lucida Console", Monaco, monospace' },
-    { id: 'menlo', label: 'Menlo', family: 'Menlo', stack: 'Menlo, Monaco, monospace' },
-    { id: 'dejavu', label: 'DejaVu Sans Mono', family: 'DejaVu Sans Mono', stack: '"DejaVu Sans Mono", monospace' },
-    { id: 'jetbrains', label: 'JetBrains Mono', family: 'JetBrains Mono', stack: '"JetBrains Mono", monospace' }
+    { id: 'atkinson', label: 'Atkinson Hyperlegible Mono (built in)', webfont: 'Atkinson Hyperlegible Mono',
+      stack: '"Atkinson Hyperlegible Mono", monospace' },
+    { id: 'cascadia', label: 'Cascadia Mono', family: 'Cascadia Mono', stack: '"Cascadia Mono", "Cascadia Code", Consolas, monospace',
+      where: 'It comes with Windows 11 and is a free download from Microsoft for other systems.',
+      url: 'https://github.com/microsoft/cascadia-code/releases' },
+    { id: 'consolas', label: 'Consolas', family: 'Consolas', stack: 'Consolas, monospace', where: OFFICE },
+    { id: 'courier', label: 'Courier New', family: 'Courier New', stack: '"Courier New", Courier, monospace', where: WIN_MAC },
+    { id: 'lucida', label: 'Lucida Console', family: 'Lucida Console', stack: '"Lucida Console", Monaco, monospace',
+      where: 'It comes with Windows and isn’t available to install on other systems.' },
+    { id: 'menlo', label: 'Menlo', family: 'Menlo', stack: 'Menlo, Monaco, monospace',
+      where: 'It comes with macOS and isn’t available to install on other systems.' },
+    { id: 'dejavu', label: 'DejaVu Sans Mono', family: 'DejaVu Sans Mono', stack: '"DejaVu Sans Mono", monospace',
+      where: 'It’s preinstalled on most Linux systems and is a free download for Windows and macOS.',
+      url: 'https://dejavu-fonts.github.io/' },
+    { id: 'jetbrains', label: 'JetBrains Mono', family: 'JetBrains Mono', stack: '"JetBrains Mono", monospace',
+      where: 'It’s a free download from JetBrains.',
+      url: 'https://www.jetbrains.com/lp/mono/' }
   ];
 
   // Detect an installed font by comparing text widths against generic fallbacks.
@@ -177,27 +195,80 @@
     });
   }
 
-  function fillFontSelect(select, fonts, storageKey) {
+  function findFont(fonts, id) {
+    for (var i = 0; i < fonts.length; i++) if (fonts[i].id === id) return fonts[i];
+    return fonts[0];
+  }
+
+  function fontStack(fonts, id) {
+    return findFont(fonts, id).stack;
+  }
+
+  function refreshFontLabels(select, fonts) {
+    Array.prototype.forEach.call(select.options, function (opt) {
+      var f = findFont(fonts, opt.value);
+      opt.textContent = f.label + (isFontInstalled(f.family) ? '' : ' (not installed)');
+    });
+  }
+
+  // "Font not installed" prompt
+  var fontDialog = document.getElementById('font-dialog');
+  var fontDialogTitle = document.getElementById('font-dialog-title');
+  var fontDialogWhere = document.getElementById('font-dialog-where');
+  var fontDialogLink = document.getElementById('font-dialog-link');
+  var fontDialogAlt = document.getElementById('font-dialog-alt');
+  var onFontDialogAlt = null;
+
+  function promptMissingFont(font, alt, useAlt) {
+    fontDialogTitle.textContent = font.label + ' isn’t installed on this computer';
+    fontDialogWhere.textContent = font.where || '';
+    if (font.url) {
+      fontDialogLink.href = font.url;
+      fontDialogLink.hidden = false;
+    } else {
+      fontDialogLink.removeAttribute('href');
+      fontDialogLink.hidden = true;
+    }
+    fontDialogAlt.textContent = 'Use ' + alt.label.replace(/ \(built in\)$/, '') + ' instead';
+    onFontDialogAlt = useAlt;
+    fontDialog.returnValue = '';
+    fontDialog.showModal();
+  }
+
+  fontDialog.addEventListener('close', function () {
+    var cb = onFontDialogAlt;
+    onFontDialogAlt = null;
+    if (fontDialog.returnValue === 'alt' && cb) cb();
+  });
+
+  function fillFontSelect(select, fonts, storageKey, altId) {
     var stored = null;
     try { stored = window.localStorage.getItem(storageKey); } catch (e) { /* ignore */ }
     fonts.forEach(function (f) {
       var opt = document.createElement('option');
       opt.value = f.id;
-      var installed = isFontInstalled(f.family);
-      opt.textContent = f.label + (installed ? '' : ' (not installed)');
-      if (f.family) opt.style.fontFamily = f.stack;
+      opt.style.fontFamily = f.stack;
       select.appendChild(opt);
     });
+    refreshFontLabels(select, fonts);
     if (stored && fonts.some(function (f) { return f.id === stored; })) select.value = stored;
-    select.addEventListener('change', function () {
-      try { window.localStorage.setItem(storageKey, select.value); } catch (e) { /* ignore */ }
-      render();
-    });
-  }
 
-  function fontStack(fonts, id) {
-    for (var i = 0; i < fonts.length; i++) if (fonts[i].id === id) return fonts[i].stack;
-    return fonts[0].stack;
+    function choose(id) {
+      select.value = id;
+      try { window.localStorage.setItem(storageKey, id); } catch (e) { /* ignore */ }
+      render();
+    }
+
+    select.addEventListener('change', function () {
+      choose(select.value);
+      var font = findFont(fonts, select.value);
+      if (font.family && !isFontInstalled(font.family)) {
+        promptMissingFont(font, findFont(fonts, altId), function () { choose(altId); });
+      }
+    });
+
+    // Pick up fonts installed while the page was open.
+    window.addEventListener('focus', function () { refreshFontLabels(select, fonts); });
   }
 
   var editor = document.getElementById('editor');
@@ -223,7 +294,8 @@
   }
 
   function buildDocument(id, bodyHtml, pageSize, title, fonts) {
-    return '<!doctype html><html lang="en" data-render-id="' + id + '"><head>' +
+    return '<!doctype html><html lang="en" data-render-id="' + id + '"' +
+      (fonts.webfont ? ' data-webfont="' + escapeHtml(fonts.webfont) + '"' : '') + '><head>' +
       '<meta charset="utf-8">' +
       '<base href="' + escapeHtml(baseHref) + '">' +
       '<title>' + escapeHtml(title) + '</title>' +
@@ -250,7 +322,8 @@
     var id = ++renderSeq;
     back.srcdoc = buildDocument(id, markdownToHtml(src), pageSizeSel.value, docTitle(src), {
       text: fontStack(TEXT_FONTS, fontTextSel.value),
-      mono: fontStack(MONO_FONTS, fontMonoSel.value)
+      mono: fontStack(MONO_FONTS, fontMonoSel.value),
+      webfont: findFont(MONO_FONTS, fontMonoSel.value).webfont
     });
   }
 
@@ -428,8 +501,8 @@
     render();
   });
 
-  fillFontSelect(fontTextSel, TEXT_FONTS, 'printout.fontText');
-  fillFontSelect(fontMonoSel, MONO_FONTS, 'printout.fontMono');
+  fillFontSelect(fontTextSel, TEXT_FONTS, 'printout.fontText', 'system');
+  fillFontSelect(fontMonoSel, MONO_FONTS, 'printout.fontMono', 'atkinson');
 
   editor.addEventListener('input', scheduleRender);
 

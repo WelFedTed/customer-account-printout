@@ -27,6 +27,14 @@
   }
 }
 
+/* Bundled font, used to preview the option in the Mono picker */
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2");
+}
+
 * { box-sizing: border-box; }
 
 html, body { height: 100%; }
@@ -68,6 +76,8 @@ select, .btn {
   cursor: pointer;
 }
 
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+a.btn[hidden] { display: none; }
 .btn:hover, select:hover { border-color: var(--muted); }
 .btn:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
@@ -145,7 +155,7 @@ select, .btn {
 .help p { margin: 6px 0; }
 .help code, .help pre { font-family: "Cascadia Mono", Consolas, Menlo, monospace; font-size: 12.5px; }
 .help pre { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin: 6px 0; white-space: pre-wrap; }
-.help-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.help-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 .demo-number { color: var(--pw-number); font-weight: 600; }
 .demo-special { color: var(--pw-special); font-weight: 600; }
 

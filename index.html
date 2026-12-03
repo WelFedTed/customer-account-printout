@@ -88,6 +88,20 @@
     </form>
   </dialog>
 
+  <dialog id="font-dialog" class="help" aria-labelledby="font-dialog-title">
+    <form method="dialog">
+      <h2 id="font-dialog-title">Font not installed</h2>
+      <p id="font-dialog-where"></p>
+      <p>Until it&rsquo;s installed, the preview and the printout use a fallback font instead.
+        After installing it, reload this page. The font has to be installed on whichever computer prints the document.</p>
+      <div class="help-actions">
+        <a id="font-dialog-link" class="btn" target="_blank" rel="noopener noreferrer" hidden>Get the font &#8599;</a>
+        <button class="btn" value="alt" id="font-dialog-alt">Use the default instead</button>
+        <button class="btn btn-primary" value="keep">Keep it</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="vendor/marked.umd.js"></script>
   <script src="vendor/purify.min.js"></script>
   <script src="app.js"></script>
