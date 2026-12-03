@@ -252,6 +252,67 @@
     render();
   }
 
+  // Replace the editor's selection, keeping the browser's undo history where possible.
+  function replaceSelection(text, selStart, selEnd) {
+    editor.focus();
+    var start = editor.selectionStart;
+    var ok = false;
+    try { ok = document.execCommand('insertText', false, text); } catch (e) { /* unsupported */ }
+    if (!ok) {
+      editor.setRangeText(text, start, editor.selectionEnd, 'end');
+      editor.dispatchEvent(new Event('input'));
+    }
+    editor.setSelectionRange(start + selStart, start + selEnd);
+  }
+
+  // Wrap the selection as `pw:...` (or unwrap it if it already is one).
+  // With nothing selected, insert `pw:` and put the cursor where the password goes.
+  function insertPassword() {
+    var value = editor.value;
+    var start = editor.selectionStart;
+    var end = editor.selectionEnd;
+    // Double-click selects a trailing space on some systems; leave surrounding whitespace alone.
+    while (end > start && /\s/.test(value[end - 1])) end--;
+    while (start < end && /\s/.test(value[start])) start++;
+    editor.setSelectionRange(start, end);
+    var sel = value.slice(start, end);
+
+    var existing = /^(`+)( ?)pw:([^\n]*?)\2\1$/.exec(sel);
+    if (existing) {
+      var plain = existing[3];
+      replaceSelection(plain, 0, plain.length);
+      return;
+    }
+
+    if (/\n/.test(sel)) {
+      window.alert('Select a single password (one line) to mark it.');
+      return;
+    }
+
+    // Inside a GFM table row, a literal | has to be written as \|.
+    var lineStart = value.lastIndexOf('\n', start - 1) + 1;
+    if (/^\s*\|/.test(value.slice(lineStart, start + 1))) {
+      sel = sel.replace(/(^|[^\\])\|/g, '$1\\|');
+    }
+
+    // Fence must be longer than any run of backticks in the password.
+    var longest = (sel.match(/`+/g) || []).reduce(function (n, run) { return Math.max(n, run.length); }, 0);
+    var fence = new Array(longest + 2).join('`');
+    var pad = /^`|`$/.test(sel) ? ' ' : '';
+    var open = fence + pad + 'pw:';
+    var text = open + sel + pad + fence;
+    // Select the password afterwards (or place the cursor after "pw:" when it's empty).
+    replaceSelection(text, open.length, open.length + sel.length);
+  }
+
+  document.getElementById('btn-pw').addEventListener('click', insertPassword);
+  editor.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      insertPassword();
+    }
+  });
+
   var fileInput = document.getElementById('file-input');
   document.getElementById('btn-open').addEventListener('click', function () { fileInput.click(); });
   fileInput.addEventListener('change', function () {

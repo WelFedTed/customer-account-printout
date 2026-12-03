@@ -23,6 +23,8 @@
           <option value="A4">A4</option>
         </select>
       </label>
+      <button type="button" id="btn-pw" class="btn"
+              title="Mark the selected text as a password, or insert an empty one (Ctrl+Shift+Y)">Password</button>
       <button type="button" id="btn-open" class="btn">Open .md</button>
       <button type="button" id="btn-save" class="btn">Save .md</button>
       <button type="button" id="btn-help" class="btn">Syntax</button>
@@ -53,7 +55,8 @@
   <dialog id="help-dialog" class="help">
     <form method="dialog">
       <h2>Password syntax</h2>
-      <p>Wrap a password in backticks and start it with <code>pw:</code></p>
+      <p>Wrap a password in backticks and start it with <code>pw:</code> &mdash; or select it and press
+        <b>Password</b> (Ctrl+Shift+Y). Press it again on a marked password to unmark it.</p>
       <pre>Password: `pw:Tr0ub4dor&amp;3!`</pre>
       <p>It prints in a monospace font with letters in black, numbers in
         <span class="demo-number">blue</span> and symbols in <span class="demo-special">red</span>.
