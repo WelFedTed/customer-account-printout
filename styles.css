@@ -56,6 +56,7 @@ body {
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 .field { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.field select { max-width: 11em; }
 
 select, .btn {
   font: inherit;

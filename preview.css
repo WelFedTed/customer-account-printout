@@ -6,7 +6,7 @@
 
   @top-right {
     content: string(doctitle);
-    font: 8.5pt system-ui, "Segoe UI", Roboto, sans-serif;
+    font: 8.5pt var(--font-text);
     color: #6b7280;
   }
   @bottom-left {
@@ -14,7 +14,7 @@
   }
   @bottom-right {
     content: "Page " counter(page) " of " counter(pages);
-    font: 8.5pt system-ui, "Segoe UI", Roboto, sans-serif;
+    font: 8.5pt var(--font-text);
     color: #6b7280;
   }
 }
@@ -22,6 +22,12 @@
 /* Page 1 already shows the title as its heading. */
 @page :first {
   @top-right { content: none; }
+}
+
+/* Fonts: defaults here, overridden from the Text / Mono selectors. */
+:root {
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
 }
 
 html {
@@ -32,7 +38,7 @@ html {
 body {
   margin: 0;
   color: #111;
-  font: 11pt/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 11pt/1.45 var(--font-text);
 }
 
 h1, h2, h3, h4 { line-height: 1.2; break-after: avoid; page-break-after: avoid; }
@@ -66,7 +72,7 @@ blockquote {
 blockquote > :last-child { margin-bottom: 0; }
 
 code, pre {
-  font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.92em;
 }
 code { background: #f3f4f6; border-radius: 3px; padding: 0 3pt; }
@@ -75,7 +81,7 @@ pre code { padding: 0; background: none; }
 
 /* ---- Password highlighting (`pw:...`) — Bitwarden-style colouring ---- */
 .pw {
-  font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 1.05em;
   letter-spacing: 0.06em;
   padding: 0.5pt 4pt;
@@ -93,14 +99,14 @@ pre code { padding: 0; background: none; }
 /* Colour key, placed in the footer of every page */
 .pw-legend {
   position: running(pwlegend);
-  font: 8pt system-ui, "Segoe UI", Roboto, sans-serif;
+  font: 8pt var(--font-text);
   color: #6b7280;
   white-space: nowrap;
   text-align: left;
 }
 .pw-legend-item { margin-left: 8pt; }
 .pw-legend-sample {
-  font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 8.5pt;
   letter-spacing: 0.04em;
   padding: 0 2pt;

@@ -33,6 +33,7 @@ including ones with backticks or Markdown symbols.
 - GitHub-flavoured Markdown: headings, tables, lists, links, images, blockquotes. Single line breaks are kept.
 - `\newpage` on its own line starts a new page.
 - A4 (default) or US Letter, with "Page X of Y" in the footer and the document title (first `#` heading) at the top of pages 2 onwards.
+- **Text** and **Mono** font pickers for body text and for passwords/code. They list common system fonts (no web-font downloads) and mark any that aren't installed on your computer. Your choices are remembered in this browser.
 - When the document contains a password, every page footer carries a key to the colours: letters, numbers, symbols, and the grey `␣` that marks a space.
 - **Print / Save PDF** (or Ctrl+P) prints just the preview. Choose "Save as PDF" as the printer to get a PDF.
   Turn on "Background graphics" in the print dialog if the password boxes come out without their shading.

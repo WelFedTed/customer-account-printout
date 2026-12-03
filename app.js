@@ -134,8 +134,76 @@
 
   var PAGE_WIDTH_PX = { letter: 816, A4: 793.7 }; // 8.5in / 210mm at 96dpi
 
+  // ---------------------------------------------------------------------------
+  // Fonts: installed system fonts only (no web-font downloads). `family` is the
+  // font we check for; `stack` is what's used, with fallbacks.
+  // ---------------------------------------------------------------------------
+
+  var TEXT_FONTS = [
+    { id: 'system', label: 'System default', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' },
+    { id: 'segoe', label: 'Segoe UI', family: 'Segoe UI', stack: '"Segoe UI", system-ui, sans-serif' },
+    { id: 'arial', label: 'Arial', family: 'Arial', stack: 'Arial, Helvetica, sans-serif' },
+    { id: 'helvetica', label: 'Helvetica Neue', family: 'Helvetica Neue', stack: '"Helvetica Neue", Helvetica, Arial, sans-serif' },
+    { id: 'calibri', label: 'Calibri', family: 'Calibri', stack: 'Calibri, Carlito, sans-serif' },
+    { id: 'aptos', label: 'Aptos', family: 'Aptos', stack: 'Aptos, Calibri, sans-serif' },
+    { id: 'verdana', label: 'Verdana', family: 'Verdana', stack: 'Verdana, Geneva, sans-serif' },
+    { id: 'tahoma', label: 'Tahoma', family: 'Tahoma', stack: 'Tahoma, Verdana, sans-serif' },
+    { id: 'georgia', label: 'Georgia', family: 'Georgia', stack: 'Georgia, serif' },
+    { id: 'cambria', label: 'Cambria', family: 'Cambria', stack: 'Cambria, Caladea, Georgia, serif' },
+    { id: 'times', label: 'Times New Roman', family: 'Times New Roman', stack: '"Times New Roman", Times, serif' }
+  ];
+
+  var MONO_FONTS = [
+    { id: 'auto', label: 'Auto', stack: '"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace' },
+    { id: 'cascadia', label: 'Cascadia Mono', family: 'Cascadia Mono', stack: '"Cascadia Mono", "Cascadia Code", Consolas, monospace' },
+    { id: 'consolas', label: 'Consolas', family: 'Consolas', stack: 'Consolas, monospace' },
+    { id: 'courier', label: 'Courier New', family: 'Courier New', stack: '"Courier New", Courier, monospace' },
+    { id: 'lucida', label: 'Lucida Console', family: 'Lucida Console', stack: '"Lucida Console", Monaco, monospace' },
+    { id: 'menlo', label: 'Menlo', family: 'Menlo', stack: 'Menlo, Monaco, monospace' },
+    { id: 'dejavu', label: 'DejaVu Sans Mono', family: 'DejaVu Sans Mono', stack: '"DejaVu Sans Mono", monospace' },
+    { id: 'jetbrains', label: 'JetBrains Mono', family: 'JetBrains Mono', stack: '"JetBrains Mono", monospace' }
+  ];
+
+  // Detect an installed font by comparing text widths against generic fallbacks.
+  var measureCtx = document.createElement('canvas').getContext('2d');
+  function isFontInstalled(family) {
+    if (!family || !measureCtx) return true;
+    var sample = 'mmmmmmmmmmlli10OWw@#';
+    return ['monospace', 'serif', 'sans-serif'].some(function (generic) {
+      measureCtx.font = '72px ' + generic;
+      var base = measureCtx.measureText(sample).width;
+      measureCtx.font = '72px "' + family + '", ' + generic;
+      return measureCtx.measureText(sample).width !== base;
+    });
+  }
+
+  function fillFontSelect(select, fonts, storageKey) {
+    var stored = null;
+    try { stored = window.localStorage.getItem(storageKey); } catch (e) { /* ignore */ }
+    fonts.forEach(function (f) {
+      var opt = document.createElement('option');
+      opt.value = f.id;
+      var installed = isFontInstalled(f.family);
+      opt.textContent = f.label + (installed ? '' : ' (not installed)');
+      if (f.family) opt.style.fontFamily = f.stack;
+      select.appendChild(opt);
+    });
+    if (stored && fonts.some(function (f) { return f.id === stored; })) select.value = stored;
+    select.addEventListener('change', function () {
+      try { window.localStorage.setItem(storageKey, select.value); } catch (e) { /* ignore */ }
+      render();
+    });
+  }
+
+  function fontStack(fonts, id) {
+    for (var i = 0; i < fonts.length; i++) if (fonts[i].id === id) return fonts[i].stack;
+    return fonts[0].stack;
+  }
+
   var editor = document.getElementById('editor');
   var pageSizeSel = document.getElementById('page-size');
+  var fontTextSel = document.getElementById('font-text');
+  var fontMonoSel = document.getElementById('font-mono');
   var pageCountEl = document.getElementById('page-count');
   var stack = document.getElementById('preview-stack');
   var frames = Array.prototype.slice.call(stack.querySelectorAll('iframe'));
@@ -154,13 +222,14 @@
     return m ? m[1].replace(/[`*_]/g, '').trim() : 'Account Printout';
   }
 
-  function buildDocument(id, bodyHtml, pageSize, title) {
+  function buildDocument(id, bodyHtml, pageSize, title, fonts) {
     return '<!doctype html><html lang="en" data-render-id="' + id + '"><head>' +
       '<meta charset="utf-8">' +
       '<base href="' + escapeHtml(baseHref) + '">' +
       '<title>' + escapeHtml(title) + '</title>' +
       '<link rel="stylesheet" href="preview.css">' +
-      '<style>@page { size: ' + pageSize + '; }</style>' +
+      '<style>@page { size: ' + pageSize + '; }\n' +
+      ':root { --font-text: ' + fonts.text + '; --font-mono: ' + fonts.mono + '; }</style>' +
       '<script src="preview-boot.js"></script>' +
       '<script src="vendor/paged.polyfill.min.js"></script>' +
       '</head><body>' + bodyHtml + '</body></html>';
@@ -179,7 +248,10 @@
     debounceTimer = null;
     var src = editor.value;
     var id = ++renderSeq;
-    back.srcdoc = buildDocument(id, markdownToHtml(src), pageSizeSel.value, docTitle(src));
+    back.srcdoc = buildDocument(id, markdownToHtml(src), pageSizeSel.value, docTitle(src), {
+      text: fontStack(TEXT_FONTS, fontTextSel.value),
+      mono: fontStack(MONO_FONTS, fontMonoSel.value)
+    });
   }
 
   function scheduleRender() {
@@ -355,6 +427,9 @@
     try { window.localStorage.setItem('printout.pageSize', pageSizeSel.value); } catch (e) { /* ignore */ }
     render();
   });
+
+  fillFontSelect(fontTextSel, TEXT_FONTS, 'printout.fontText');
+  fillFontSelect(fontMonoSel, MONO_FONTS, 'printout.fontMono');
 
   editor.addEventListener('input', scheduleRender);
 
