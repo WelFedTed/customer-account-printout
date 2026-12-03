@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Passwords are typed into this page, so lock it down: scripts only from this site,
+       and no network calls (fetch/XHR) to anywhere but this site. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src 'self' about:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Account Printout</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='2' fill='%23fff' stroke='%23333' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='11' text-anchor='middle'%3E%3Ctspan fill='%23000'%3Ea%3C/tspan%3E%3Ctspan fill='%230b5cd5'%3E1%3C/tspan%3E%3Ctspan fill='%23c40800'%3E!%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1 class="brand">Account Printout</h1>
+    <div class="actions">
+      <label class="field">
+        <span>Paper</span>
+        <select id="page-size">
+          <option value="letter">US Letter</option>
+          <option value="A4">A4</option>
+        </select>
+      </label>
+      <button type="button" id="btn-open" class="btn">Open .md</button>
+      <button type="button" id="btn-save" class="btn">Save .md</button>
+      <button type="button" id="btn-help" class="btn">Syntax</button>
+      <button type="button" id="btn-print" class="btn btn-primary">Print / Save PDF</button>
+      <input type="file" id="file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane pane-editor" aria-label="Markdown editor">
+      <div class="pane-label">Markdown</div>
+      <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"
+                aria-label="Markdown source"></textarea>
+    </section>
+    <section class="pane pane-preview" aria-label="Print preview">
+      <div class="pane-label">Print preview <span id="page-count" class="muted"></span></div>
+      <div class="preview-stack" id="preview-stack">
+        <iframe class="preview-frame is-front" title="Print preview"></iframe>
+        <iframe class="preview-frame" title="Print preview (rendering)" aria-hidden="true" tabindex="-1"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    Everything stays in this browser tab &mdash; nothing is uploaded or saved. Closing the tab discards your text.
+  </footer>
+
+  <dialog id="help-dialog" class="help">
+    <form method="dialog">
+      <h2>Password syntax</h2>
+      <p>Wrap a password in backticks and start it with <code>pw:</code></p>
+      <pre>Password: `pw:Tr0ub4dor&amp;3!`</pre>
+      <p>It prints in a monospace font with letters in black, numbers in
+        <span class="demo-number">blue</span> and symbols in <span class="demo-special">red</span>.
+        Anything inside is taken literally &mdash; <code>*</code>, <code>_</code>, <code>|</code>,
+        <code>[</code> and <code>\</code> won't be treated as Markdown.</p>
+      <p>If the password itself contains a backtick, fence it with two backticks (and a space on each side
+        if it starts or ends with one):</p>
+      <pre>``pw:ab`cd``
+`` pw:`start-with-backtick ``</pre>
+      <p>Inside a table, write a <code>|</code> in a password as <code>\|</code> (a GitHub Markdown table rule):</p>
+      <pre>| Wi-Fi | `pw:abc\|123` |</pre>
+      <h2>Page breaks</h2>
+      <p>Put <code>\newpage</code> on its own line to start a new page.</p>
+      <h2>Everything else</h2>
+      <p>Regular GitHub-flavored Markdown: headings, <code>**bold**</code>, tables, lists, links, images.
+        Single line breaks are kept as line breaks.</p>
+      <div class="help-actions">
+        <button type="button" id="btn-sample" class="btn">Load sample</button>
+        <button class="btn btn-primary" value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

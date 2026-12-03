@@ -1,0 +1,66 @@
+# Account Printout
+
+Paste Markdown on the left, get a paginated, print-ready preview on the right, then print it or save it as a PDF.
+Built for handing customers a sheet with their account details, so passwords get **Bitwarden-style colouring**:
+letters in black, numbers in blue, symbols in red, in a monospace font where `O`/`0` and `l`/`1`/`I` look different.
+
+**Live site:** https://welfedted.github.io/customer-account-printout/
+
+## Password syntax
+
+Wrap the password in backticks and start it with `pw:`
+
+```markdown
+**Password:** `pw:Tr0ub4dor&3!`
+```
+
+Everything after `pw:` is taken literally, so `*`, `_`, `[`, `\` and friends in a password are never treated as Markdown.
+
+Edge cases:
+
+```markdown
+``pw:ab`cd``                  <- password contains a backtick: use a longer backtick fence
+`` pw:`starts-with-tick ``    <- starts/ends with a backtick: one space inside each end is stripped
+| Wi-Fi | `pw:abc\|123` |     <- a | inside a TABLE must be written \| (GitHub Markdown table rule)
+```
+
+Why this syntax: it is an ordinary Markdown code span, so the same file still reads well anywhere else
+(GitHub, VS Code, Obsidian show it as monospace text), and the backtick rules let you write any password,
+including ones with backticks or Markdown symbols.
+
+## Other features
+
+- GitHub-flavoured Markdown: headings, tables, lists, links, images, blockquotes. Single line breaks are kept.
+- `\newpage` on its own line starts a new page.
+- US Letter or A4, with the document title (first `#` heading) and "Page X of Y" in the footer.
+- **Print / Save PDF** (or Ctrl+P) prints just the preview. Choose "Save as PDF" as the printer to get a PDF.
+  Turn on "Background graphics" in the print dialog if the password boxes come out without their shading.
+- Open and save `.md` files.
+
+## Privacy
+
+Everything runs in your browser. Your text is never uploaded and never saved to browser storage; closing the tab discards it.
+All libraries are vendored in this repo (no CDN), and a Content Security Policy blocks scripts from other sites and
+network requests to other hosts.
+
+## Running locally
+
+It's a static site with no build step. Serve the folder with any static web server, for example:
+
+```
+python -m http.server 8000
+```
+
+then open http://localhost:8000. (Opening `index.html` straight from disk won't work because the preview loads scripts into an iframe.)
+
+## Libraries
+
+Vendored in [`vendor/`](vendor/):
+
+- [marked](https://github.com/markedjs/marked) 18.4.0 (MIT): Markdown parser
+- [DOMPurify](https://github.com/cure53/DOMPurify) 3.5.1 (Apache-2.0 / MPL-2.0): HTML sanitiser
+- [Paged.js](https://pagedjs.org/) 0.4.3 (MIT): CSS paged-media polyfill for the page preview
+
+## License
+
+[MIT](LICENSE)
