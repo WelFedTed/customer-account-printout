@@ -448,19 +448,127 @@
 
     // Inside a GFM table row, a literal | has to be written as \|.
     var lineStart = value.lastIndexOf('\n', start - 1) + 1;
-    if (/^\s*\|/.test(value.slice(lineStart, start + 1))) {
-      sel = sel.replace(/(^|[^\\])\|/g, '$1\\|');
+    if (/^\s*\|/.test(value.slice(lineStart, start + 1))) sel = escapeTablePipes(sel);
+
+    var span = passwordMarkdown(sel);
+    // Select the password afterwards (or place the cursor after "pw:" when it's empty).
+    replaceSelection(span.text, span.open.length, span.open.length + sel.length);
+  }
+
+  function escapeTablePipes(s) {
+    return s.replace(/\\?\|/g, function (m) { return m === '|' ? '\\|' : m; });
+  }
+
+  // `pw:...` markup for a password; the fence is longer than any run of backticks inside it.
+  function passwordMarkdown(pw) {
+    var longest = (pw.match(/`+/g) || []).reduce(function (n, run) { return Math.max(n, run.length); }, 0);
+    var fence = new Array(longest + 2).join('`');
+    var pad = /^`|`$/.test(pw) ? ' ' : '';
+    var open = fence + pad + 'pw:';
+    return { open: open, text: open + pw + pad + fence };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Convert Bullets to Table
+  //
+  // Understands, per bullet (-, * or +):
+  //   - Field            followed by value line(s)
+  //   - Field: value
+  //   - **Field:** value
+  // Values of password-like fields are marked as `pw:` automatically.
+  // ---------------------------------------------------------------------------
+
+  var BULLET_RE = /^\s*[-*+]\s+(.*)$/;
+  var PASSWORD_FIELD_RE = /\b(pass(word|code|phrase)?s?|pwd|pin|secret|passkey)\b/i;
+
+  function parseBulletPairs(lines) {
+    var items = [];
+    var before = [];
+    var current = null;
+    lines.forEach(function (line) {
+      var m = BULLET_RE.exec(line);
+      if (m) {
+        var head = m[1].trim();
+        var key = head;
+        var val = [];
+        var bold = /^\*\*(.+?)\*\*\s*:?\s*(.*)$/.exec(head) || /^__(.+?)__\s*:?\s*(.*)$/.exec(head);
+        var colon = /^([^:]+?):\s+(.*)$/.exec(head) || /^([^:]+?):$/.exec(head);
+        if (bold) {
+          key = bold[1];
+          if (bold[2]) val.push(bold[2]);
+        } else if (colon) {
+          key = colon[1];
+          if (colon[2]) val.push(colon[2]);
+        }
+        current = { key: key.replace(/\s*:\s*$/, '').trim(), values: val };
+        items.push(current);
+      } else if (line.trim() === '') {
+        // blank lines between items are fine
+      } else if (current) {
+        current.values.push(line.trim());
+      } else {
+        before.push(line);
+      }
+    });
+    return { before: before, items: items };
+  }
+
+  function tableCell(text) {
+    return escapeTablePipes(text);
+  }
+
+  function valueCell(key, values) {
+    if (PASSWORD_FIELD_RE.test(key) && values.length === 1 &&
+        !/^`+ ?pw:/.test(values[0])) {
+      return passwordMarkdown(escapeTablePipes(values[0])).text;
+    }
+    return values.map(tableCell).join('<br>');
+  }
+
+  function convertBulletsToTable() {
+    var value = editor.value;
+    var start = editor.selectionStart;
+    var end = editor.selectionEnd;
+
+    if (start === end) {
+      // No selection: use the block of non-blank lines around the cursor.
+      var blockStart = value.lastIndexOf('\n\n', start - 1);
+      start = blockStart < 0 ? 0 : blockStart + 2;
+      var blockEnd = value.indexOf('\n\n', end);
+      end = blockEnd < 0 ? value.length : blockEnd;
+    } else {
+      // Expand to whole lines.
+      start = value.lastIndexOf('\n', start - 1) + 1;
+      if (end > start && value[end - 1] === '\n') end--;
+      var nl = value.indexOf('\n', end);
+      end = nl < 0 ? value.length : nl;
     }
 
-    // Fence must be longer than any run of backticks in the password.
-    var longest = (sel.match(/`+/g) || []).reduce(function (n, run) { return Math.max(n, run.length); }, 0);
-    var fence = new Array(longest + 2).join('`');
-    var pad = /^`|`$/.test(sel) ? ' ' : '';
-    var open = fence + pad + 'pw:';
-    var text = open + sel + pad + fence;
-    // Select the password afterwards (or place the cursor after "pw:" when it's empty).
-    replaceSelection(text, open.length, open.length + sel.length);
+    var parsed = parseBulletPairs(value.slice(start, end).split('\n'));
+    if (!parsed.items.length) {
+      window.alert('Select the bullet points to convert, e.g.\n\n- Hostname\nDESKTOP1\n- Model\nDell OptiPlex');
+      return;
+    }
+
+    var rows = ['| Field | Value |', '|---|---|'];
+    parsed.items.forEach(function (item) {
+      rows.push('| ' + tableCell(item.key) + ' | ' + valueCell(item.key, item.values) + ' |');
+    });
+
+    var out = '';
+    if (parsed.before.length) out += parsed.before.join('\n').replace(/\s+$/, '') + '\n\n';
+    // A table needs a blank line between it and surrounding text.
+    var prefix = start > 0 && value[start - 1] === '\n' && start > 1 && value[start - 2] !== '\n' ? '\n' : '';
+    var suffix = end < value.length && value.slice(end, end + 2) !== '\n\n' ? '\n' : '';
+    var table = rows.join('\n');
+    out = prefix + out + table + suffix;
+
+    editor.setSelectionRange(start, end);
+    var tableStart = out.length - suffix.length - table.length;
+    replaceSelection(out, tableStart, tableStart + table.length);
   }
+
+  document.getElementById('btn-table').addEventListener('click', convertBulletsToTable);
 
   document.getElementById('btn-pw').addEventListener('click', insertPassword);
   editor.addEventListener('keydown', function (e) {

@@ -43,8 +43,12 @@
     <section class="pane pane-editor" aria-label="Markdown editor">
       <div class="pane-label pane-label-bar">
         <span>Markdown</span>
-        <button type="button" id="btn-pw" class="btn btn-small"
-                title="Mark the selected text as a password, or insert an empty one (Ctrl+Shift+Y)">Insert Password</button>
+        <span class="pane-tools">
+          <button type="button" id="btn-pw" class="btn btn-small"
+                  title="Mark the selected text as a password, or insert an empty one (Ctrl+Shift+Y)">Insert Password</button>
+          <button type="button" id="btn-table" class="btn btn-small"
+                  title="Turn the selected bullet list (field name on the bullet, value on the next line, or &quot;- Field: value&quot;) into a two-column table">Convert Bullets to Table</button>
+        </span>
       </div>
       <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"
                 aria-label="Markdown source"></textarea>
@@ -78,6 +82,15 @@
 `` pw:`start-with-backtick ``</pre>
       <p>Inside a table, write a <code>|</code> in a password as <code>\|</code> (a GitHub Markdown table rule):</p>
       <pre>| Wi-Fi | `pw:abc\|123` |</pre>
+      <h2>Bullets to table</h2>
+      <p>Select a bullet list and press <b>Convert Bullets to Table</b> to make a Field / Value table.
+        Each bullet is a field name, with its value on the next line(s) or after a colon.
+        Values of password, PIN and passcode fields are marked as passwords automatically.</p>
+      <pre>- Hostname
+DESKTOP1
+- Model: Dell OptiPlex
+- Password
+abc</pre>
       <h2>Page breaks</h2>
       <p>Put <code>\newpage</code> on its own line to start a new page.</p>
       <h2>Everything else</h2>

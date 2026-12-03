@@ -114,6 +114,7 @@ a.btn[hidden] { display: none; }
   padding-bottom: 0;
 }
 .pane-label-bar { justify-content: space-between; gap: 8px; }
+.pane-tools { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 4px 0; }
 .btn-small {
   padding: 2px 10px;
   font-size: 12px;
