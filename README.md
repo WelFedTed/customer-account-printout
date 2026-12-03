@@ -49,7 +49,7 @@ including ones with backticks or Markdown symbols.
   | Hostname | DESKTOP1 |
   | Password | abc |
   ```
-- `\newpage` on its own line starts a new page.
+- `\newpage` on its own line starts a new page. **Insert Page Break** adds one after the line the cursor is on.
 - A4 (default) or US Letter, with "Page X of Y" in the footer and the document title (first `#` heading) at the top of pages 2 onwards.
 - **Text** and **Mono** font pickers for body text and for passwords/code, remembered in this browser.
   - **Atkinson Hyperlegible Mono** is bundled with the site, so it looks the same on every computer. It was designed so look-alike characters are easy to tell apart, which makes it a good pick for passwords.

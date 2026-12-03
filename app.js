@@ -566,6 +566,27 @@
 
   document.getElementById('btn-table').addEventListener('click', convertBulletsToTable);
 
+  // Insert `\newpage` on its own line, with a blank line either side.
+  // If the cursor is part-way through a line, the break goes after that line.
+  function insertPageBreak() {
+    var value = editor.value;
+    var pos = editor.selectionEnd;
+    var lineStart = value.lastIndexOf('\n', pos - 1) + 1;
+    if (pos > lineStart) {
+      var nl = value.indexOf('\n', pos);
+      pos = nl < 0 ? value.length : nl;
+    }
+    var before = value.slice(0, pos);
+    var after = value.slice(pos);
+    var lead = before === '' || /\n\n$/.test(before) ? '' : /\n$/.test(before) ? '\n' : '\n\n';
+    var trail = after === '' ? '\n' : /^\n\n/.test(after) ? '' : /^\n/.test(after) ? '\n' : '\n\n';
+    var text = lead + '\\newpage' + trail;
+    editor.setSelectionRange(pos, pos);
+    replaceSelection(text, text.length, text.length);
+  }
+
+  document.getElementById('btn-pagebreak').addEventListener('click', insertPageBreak);
+
   document.getElementById('btn-pw').addEventListener('click', insertPassword);
   editor.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'y') {
