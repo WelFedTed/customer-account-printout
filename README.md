@@ -49,6 +49,7 @@ including ones with backticks or Markdown symbols.
   | Hostname | DESKTOP1 |
   | Password | abc |
   ```
+- `\newline` on its own line adds an empty line of space (extra blank lines are otherwise ignored). **Insert New Line** adds one after the line the cursor is on.
 - `\newpage` on its own line starts a new page. **Insert Page Break** adds one after the line the cursor is on.
 - A4 (default) or US Letter, with "Page X of Y" in the footer and the document title (first `#` heading) at the top of pages 2 onwards.
 - **Text** and **Mono** font pickers for body text and for passwords/code, remembered in this browser.

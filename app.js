@@ -72,8 +72,27 @@
     }
   };
 
+  // `\newline` on its own line: an empty line of vertical space.
+  // (Extra blank lines in Markdown collapse, so this is the way to add space.)
+  var newLineExtension = {
+    name: 'newline',
+    level: 'block',
+    start: function (src) {
+      var m = src.match(/^\\newline[ \t]*$/m);
+      return m ? m.index : undefined;
+    },
+    tokenizer: function (src) {
+      var m = /^\\newline[ \t]*(?:\n+|$)/.exec(src);
+      if (!m) return undefined;
+      return { type: 'newline', raw: m[0] };
+    },
+    renderer: function () {
+      return '<div class="blank-line"></div>\n';
+    }
+  };
+
   var md = new window.marked.Marked({ gfm: true, breaks: true });
-  md.use({ extensions: [passwordExtension, pageBreakExtension] });
+  md.use({ extensions: [passwordExtension, pageBreakExtension, newLineExtension] });
 
   // Key to the colours, shown in the page footer when the document has any passwords.
   // It sits at the very start of the body and is pulled into every page's footer by
@@ -579,9 +598,9 @@
 
   document.getElementById('btn-table').addEventListener('click', convertBulletsToTable);
 
-  // Insert `\newpage` on its own line, with a blank line either side.
-  // If the cursor is part-way through a line, the break goes after that line.
-  function insertPageBreak() {
+  // Insert a block command (`\newpage`, `\newline`) on its own line, with a blank
+  // line either side. If the cursor is part-way through a line, it goes after that line.
+  function insertBlockCommand(command) {
     var value = editor.value;
     var pos = editor.selectionEnd;
     var lineStart = value.lastIndexOf('\n', pos - 1) + 1;
@@ -593,12 +612,17 @@
     var after = value.slice(pos);
     var lead = before === '' || /\n\n$/.test(before) ? '' : /\n$/.test(before) ? '\n' : '\n\n';
     var trail = after === '' ? '\n' : /^\n\n/.test(after) ? '' : /^\n/.test(after) ? '\n' : '\n\n';
-    var text = lead + '\\newpage' + trail;
+    var text = lead + command + trail;
     editor.setSelectionRange(pos, pos);
     replaceSelection(text, text.length, text.length);
   }
 
-  document.getElementById('btn-pagebreak').addEventListener('click', insertPageBreak);
+  document.getElementById('btn-newline').addEventListener('click', function () {
+    insertBlockCommand('\\newline');
+  });
+  document.getElementById('btn-pagebreak').addEventListener('click', function () {
+    insertBlockCommand('\\newpage');
+  });
 
   document.getElementById('btn-pw').addEventListener('click', insertPassword);
   editor.addEventListener('keydown', function (e) {

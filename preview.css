@@ -139,5 +139,8 @@ pre code { padding: 0; background: none; }
 /* `\newpage` */
 .page-break { break-after: page; page-break-after: always; height: 0; }
 
+/* `\newline`: one empty line of space */
+.blank-line { height: 1.45em; }
+
 /* On-screen preview chrome (grey desk, page shadows, fit-to-width zoom) lives in
    preview-boot.js: Paged.js drops @media screen rules from stylesheets it processes. */
