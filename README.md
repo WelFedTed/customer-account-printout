@@ -49,6 +49,7 @@ including ones with backticks or Markdown symbols.
   | Hostname | DESKTOP1 |
   | Password | abc |
   ```
+- **Increment Headings** adds a `#` to each heading (`#` becomes `##`) and **Decrement Headings** removes one, in the selected lines or the whole document if nothing is selected. Headings inside code blocks are left alone, and nothing changes if a heading would go past `#` or `######`.
 - `\newline` on its own line adds an empty line of space (extra blank lines are otherwise ignored). **Insert New Line** adds one after the line the cursor is on.
 - `\newpage` on its own line starts a new page. **Insert Page Break** adds one after the line the cursor is on.
 - A4 (default) or US Letter, with "Page X of Y" in the footer and the document title (first `#` heading) at the top of pages 2 onwards.

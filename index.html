@@ -48,6 +48,10 @@
                   title="Mark the selected text as a password, or insert an empty one (Ctrl+Shift+Y)">Insert Password</button>
           <button type="button" id="btn-table" class="btn btn-small"
                   title="Turn the selected bullet list (field name on the bullet, value on the next line, or &quot;- Field: value&quot;) into a two-column table">Convert Bullets to Table</button>
+          <button type="button" id="btn-heading-up" class="btn btn-small"
+                  title="Make each heading one level smaller (# becomes ##) in the selected lines, or the whole document if nothing is selected">Increment Headings</button>
+          <button type="button" id="btn-heading-down" class="btn btn-small"
+                  title="Make each heading one level larger (## becomes #) in the selected lines, or the whole document if nothing is selected">Decrement Headings</button>
           <button type="button" id="btn-newline" class="btn btn-small"
                   title="Add an empty line of space here (inserts \newline on its own line)">Insert New Line</button>
           <button type="button" id="btn-pagebreak" class="btn btn-small"
@@ -95,6 +99,11 @@ DESKTOP1
 - Model: Dell OptiPlex
 - Password
 abc</pre>
+      <h2>Heading levels</h2>
+      <p><b>Increment Headings</b> adds a <code>#</code> to each heading (<code>#</code> becomes <code>##</code>), and
+        <b>Decrement Headings</b> removes one. They change the headings in the selected lines, or in the whole document if
+        nothing is selected. Headings inside code blocks are left alone, and nothing changes if a heading would go
+        past <code>#</code> or <code>######</code>.</p>
       <h2>New lines and page breaks</h2>
       <p>Extra blank lines are ignored, so to add an empty line of space put <code>\newline</code> on its own line, or press <b>Insert New Line</b>.</p>
       <p>Put <code>\newpage</code> on its own line to start a new page, or press <b>Insert Page Break</b>.</p>

@@ -598,6 +598,80 @@
 
   document.getElementById('btn-table').addEventListener('click', convertBulletsToTable);
 
+  // Make every heading one level smaller (delta 1: # -> ##) or larger (delta -1: ## -> #),
+  // in the lines the selection touches, or in the whole document if nothing is selected.
+  // Headings inside fenced code blocks are left alone. If any heading would go past
+  // H1 or H6, nothing changes, so the headings keep their levels relative to each other.
+  var HEADING_RE = /^( {0,3})(#{1,6})(?=[ \t]|$)/;
+  var FENCE_RE = /^ {0,3}(`{3,}|~{3,})/;
+
+  function shiftHeadings(delta) {
+    var value = editor.value;
+    var selStart = editor.selectionStart;
+    var selEnd = editor.selectionEnd;
+    var whole = selStart === selEnd;
+    var from = 0;
+    var to = value.length;
+    if (!whole) {
+      // A selection ending at the very start of a line doesn't include that line.
+      if (selEnd > selStart && value[selEnd - 1] === '\n') selEnd--;
+      from = value.lastIndexOf('\n', selStart - 1) + 1;
+      var nl = value.indexOf('\n', selEnd);
+      to = nl < 0 ? value.length : nl;
+    }
+
+    var lines = value.split('\n');
+    var pos = 0;
+    var fence = null;
+    var headings = [];
+    lines.forEach(function (line, i) {
+      var lineStart = pos;
+      pos += line.length + 1;
+      var f = FENCE_RE.exec(line);
+      if (fence) {
+        if (f && f[1][0] === fence[0] && f[1].length >= fence.length &&
+            line.trim() === f[1]) fence = null;
+        return;
+      }
+      if (f) { fence = f[1]; return; }
+      if (lineStart < from || lineStart > to) return;
+      var h = HEADING_RE.exec(line);
+      if (h) headings.push({ line: i, start: lineStart, level: h[2].length, hashEnd: lineStart + h[0].length });
+    });
+
+    var where = whole ? 'in the document' : 'in the selected lines';
+    if (!headings.length) {
+      window.alert('There are no # headings ' + where + '.');
+      return;
+    }
+    var limit = delta > 0 ? 6 : 1;
+    if (headings.some(function (h) { return h.level === limit; })) {
+      window.alert(delta > 0
+        ? 'A heading ' + where + ' is already the smallest level (######), so headings can\'t go down another level.'
+        : 'A heading ' + where + ' is already the top level (#), so headings can\'t go up another level.');
+      return;
+    }
+
+    var cursor = selStart;
+    headings.forEach(function (h) {
+      var line = lines[h.line];
+      var indent = HEADING_RE.exec(line)[1].length;
+      lines[h.line] = delta > 0
+        ? line.slice(0, indent) + '#' + line.slice(indent)
+        : line.slice(0, indent) + line.slice(indent + 1);
+      if (whole && h.hashEnd <= selStart) cursor += delta;
+    });
+
+    var out = lines.join('\n');
+    var newText = out.slice(from, out.length - (value.length - to));
+    editor.setSelectionRange(from, to);
+    if (whole) replaceSelection(newText, cursor, cursor);
+    else replaceSelection(newText, 0, newText.length);
+  }
+
+  document.getElementById('btn-heading-up').addEventListener('click', function () { shiftHeadings(1); });
+  document.getElementById('btn-heading-down').addEventListener('click', function () { shiftHeadings(-1); });
+
   // Insert a block command (`\newpage`, `\newline`) on its own line, with a blank
   // line either side. If the cursor is part-way through a line, it goes after that line.
   function insertBlockCommand(command) {
