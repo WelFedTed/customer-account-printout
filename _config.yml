@@ -1,0 +1,4 @@
+# GitHub Pages builds this site with Jekyll. The site is plain static files, which Jekyll
+# copies unchanged; this file only keeps repository-only files off the published site.
+exclude:
+  - CLAUDE.md
