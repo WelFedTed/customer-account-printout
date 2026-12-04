@@ -2,3 +2,5 @@
 # copies unchanged; this file only keeps repository-only files off the published site.
 exclude:
   - CLAUDE.md
+  - README.md
+  - LICENSE
