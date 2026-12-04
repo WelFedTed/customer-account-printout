@@ -4,3 +4,7 @@ exclude:
   - CLAUDE.md
   - README.md
   - LICENSE
+  - fonts/LICENSE-dejavu-mono.txt
+  - fonts/OFL-atkinson-hyperlegible-mono.txt
+  - fonts/OFL-cascadia-mono.txt
+  - fonts/OFL-jetbrains-mono.txt
